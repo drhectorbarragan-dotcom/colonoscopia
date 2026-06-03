@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preparación para Colonoscopia | Dr. Barragán Córdova</title>
+<style>
+:root {
+  --pri:      #0c7a69;
+  --pri-dark: #085e50;
+  --pri-light:#e5f4f1;
+  --pri-mid:  #1a9080;
+  --text:     #172824;
+  --muted:    #557068;
+  --border:   #c5deda;
+  --bg:       #f3f8f7;
+  --white:    #ffffff;
+  --stop-bg:  #fff2f2;
+  --stop-bd:  #d94f4f;
+  --lib-bg:   #eef6ff;
+  --lib-bd:   #3b82f6;
+  --sen-bg:   #f5f0ff;
+  --sen-bd:   #7c3aed;
+  --diet-bg:  #f0faf6;
+  --diet-bd:  #3aac8c;
+  --eff-bg:   #fff5ed;
+  --eff-bd:   #e0813a;
+  --med-bg:   #f2f0ff;
+  --med-bd:   #7060d0;
+}
+/* ── Info cards (side effects / medications) ── */
+.info-card { border-radius: 12px; padding: 18px 20px; margin-top: 14px; }
+.eff-card  { background: var(--eff-bg); border: 1px solid var(--eff-bd); }
+.med-card  { background: var(--med-bg); border: 1px solid var(--med-bd); }
+.info-title { font-size: .9rem; font-weight: 800; margin-bottom: 14px; display: block; }
+.eff-card .info-title { color: #7a3000; }
+.med-card .info-title { color: #3020a0; }
+.info-det { border-bottom: 1px solid rgba(0,0,0,.07); }
+.info-det:last-of-type { border-bottom: none; }
+.info-det summary {
+  font-size: .83rem; font-weight: 700; cursor: pointer; padding: 10px 2px;
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.info-det summary::-webkit-details-marker { display: none; }
+.info-det summary::after { content: '+'; font-size: 1rem; opacity: .45; flex-shrink: 0; }
+.info-det[open] summary::after { content: '−'; }
+.info-det[open] summary { color: var(--pri); }
+.info-det > div { font-size: .8rem; line-height: 1.8; padding: 2px 2px 12px; }
+/* GLP-1 special callout */
+.glp1-box  { background: #fff3e0; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 14px 16px; margin-top: 14px; }
+.glp1-title { font-size: .85rem; font-weight: 800; color: #7a4500; margin-bottom: 3px; }
+.glp1-sub   { font-size: .73rem; color: #9a6500; margin-bottom: 8px; font-style: italic; }
+.glp1-body  { font-size: .8rem; line-height: 1.8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+       background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; }
+
+/* ── Header ── */
+.hdr { background: var(--white); border-bottom: 3px solid var(--pri-light);
+       padding: 28px 20px 22px; text-align: center; }
+.hdr h1 { font-size: clamp(1.1rem,4.5vw,1.5rem); font-weight: 800;
+           color: var(--pri-dark); letter-spacing: -0.02em; }
+.hdr .esp { font-size: .83rem; color: var(--pri-mid); font-weight: 600; margin-top: 4px; }
+.hdr .ced { font-size: .72rem; color: var(--muted); margin-top: 3px; }
+.hdr .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.pill { background: var(--pri-light); color: var(--pri-dark);
+        font-size: .7rem; font-weight: 700; border-radius: 20px; padding: 3px 11px; }
+.hdr .contact { margin-top: 12px; font-size: .78rem; color: var(--muted); line-height: 1.7; }
+.hdr .contact a { color: #1aac70; text-decoration: none; font-weight: 600; }
+
+/* ── Wrapper ── */
+.wrap { max-width: 680px; margin: 0 auto; padding: 22px 16px 48px; }
+
+/* ── Selector card ── */
+.sel-card { background: var(--white); border-radius: 14px; padding: 22px 20px;
+            box-shadow: 0 2px 14px rgba(0,0,0,.07); border: 1px solid var(--border); margin-bottom: 20px; }
+.sel-card h2 { font-size: .95rem; font-weight: 800; color: var(--pri-dark);
+               margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:420px){ .row2 { grid-template-columns: 1fr; } }
+.fg { margin-bottom: 14px; }
+.fg .lbl { display: block; font-size: .68rem; font-weight: 800; color: var(--muted);
+            text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+.fg select {
+  width: 100%; padding: 10px 34px 10px 12px;
+  border: 1.5px solid var(--border); border-radius: 9px;
+  font-size: .9rem; color: var(--text); background: var(--white);
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c7a69' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 16px;
+  cursor: pointer; transition: border-color .15s, box-shadow .15s;
+}
+.fg select:focus { outline: none; border-color: var(--pri); box-shadow: 0 0 0 3px rgba(12,122,105,.12); }
+
+/* ── Add-ons ── */
+.addons-wrap { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 14px; }
+.addons-lbl { font-size: .68rem; font-weight: 800; color: var(--muted);
+              text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+.addon-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+.addon-row + .addon-row { border-top: 1px solid var(--border); }
+.tog { position: relative; width: 44px; height: 25px; flex-shrink: 0; }
+.tog input { opacity: 0; width: 0; height: 0; position: absolute; }
+.tog-track { position: absolute; inset: 0; background: var(--border); border-radius: 25px;
+             cursor: pointer; transition: background .2s; }
+.tog-track::after { content: ''; position: absolute; width: 19px; height: 19px;
+                    background: var(--white); border-radius: 50%; top: 3px; left: 3px;
+                    transition: left .2s; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.tog input:checked ~ .tog-track { background: var(--pri); }
+.tog input:checked ~ .tog-track::after { left: 22px; }
+.addon-txt { flex: 1; }
+.addon-txt strong { display: block; font-size: .87rem; }
+.addon-txt span { font-size: .74rem; color: var(--muted); }
+
+/* ── Output card ── */
+.out-card { background: var(--white); border-radius: 14px; padding: 22px 20px;
+            box-shadow: 0 2px 14px rgba(0,0,0,.07); border: 1px solid var(--border); }
+.empty { text-align: center; color: var(--muted); padding: 36px 16px; font-size: .9rem; line-height: 1.8; }
+.empty .ico { font-size: 2.4rem; display: block; margin-bottom: 12px; opacity: .45; }
+
+/* ── Prep title ── */
+.prep-title { font-size: 1rem; font-weight: 800; color: var(--pri-dark);
+              margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--pri-light); }
+.prep-title small { display: block; font-size: .74rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
+
+/* ── Day blocks ── */
+.day-block { margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+.day-block:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.day-lbl { display: flex; align-items: baseline; gap: 7px; margin-bottom: 12px; }
+.day-lbl .emo { font-size: 1.15rem; line-height: 1; }
+.day-lbl .dname { font-weight: 800; font-size: .96rem; color: var(--pri-dark); }
+.day-lbl .dsub { font-size: .75rem; color: var(--muted); }
+.instr { font-size: .86rem; margin-bottom: 9px; }
+
+/* ── Boxes ── */
+.box { border-radius: 10px; padding: 13px 15px; margin: 10px 0; font-size: .85rem; line-height: 1.6; }
+.bx-prep { background: var(--pri-light); border-left: 3px solid var(--pri); }
+.bx-prep strong { color: var(--pri-dark); }
+.bx-stop { background: var(--stop-bg); border-left: 3px solid var(--stop-bd); font-weight: 600; }
+.bx-stop strong { color: var(--stop-bd); }
+.bx-lib  { background: var(--lib-bg); border-left: 3px solid var(--lib-bd); }
+.bx-lib  strong { color: #1d4ed8; }
+.bx-sen  { background: var(--sen-bg); border-left: 3px solid var(--sen-bd); }
+.bx-sen  strong { color: #5b21b6; }
+.bx-early { background: #fff8e6; border: 1px solid #f0c040; border-radius: 10px;
+             padding: 11px 14px; font-size: .8rem; color: #7a5800; margin-top: 10px; }
+
+/* ── Diet expandable ── */
+details.diet-ex { background: var(--diet-bg); border-left: 3px solid var(--diet-bd);
+                  border-radius: 0 9px 9px 0; margin: 10px 0; }
+details.diet-ex summary { padding: 10px 14px; font-size: .83rem; font-weight: 700;
+                           color: #1d6b4a; cursor: pointer; list-style: none;
+                           display: flex; align-items: center; gap: 6px; }
+details.diet-ex summary::-webkit-details-marker { display: none; }
+details.diet-ex summary::after { content: '▼'; font-size: .6rem; margin-left: auto;
+                                  transition: transform .2s; }
+details.diet-ex[open] summary::after { transform: rotate(-180deg); }
+.dex-body { padding: 2px 14px 12px; font-size: .8rem; line-height: 1.75; }
+.dex-body .dex-yes { color: #1d6b4a; }
+.dex-body .dex-no  { color: #9a1b1b; margin-top: 8px; }
+.dex-body ul { padding-left: 18px; }
+.dex-body li { margin-bottom: 2px; }
+
+/* ── Appointment ── */
+.appt { background: linear-gradient(135deg, var(--pri-dark) 0%, var(--pri-mid) 100%);
+        border-radius: 12px; padding: 18px 20px; color: var(--white); margin-top: 6px; }
+.appt h3 { font-size: .68rem; font-weight: 700; text-transform: uppercase;
+           letter-spacing: .1em; opacity: .75; margin-bottom: 10px; }
+.appt .arow { font-size: .88rem; margin-bottom: 5px; display: flex; align-items: flex-start; gap: 8px; }
+
+/* ── Location card ── */
+.loc-card { background: var(--bg); border: 1px solid var(--border);
+            border-radius: 12px; padding: 16px; margin-top: 14px; }
+.loc-card .loc-det { font-size: .83rem; color: var(--text); line-height: 1.75; margin-bottom: 12px; }
+.loc-card .loc-park { font-size: .77rem; color: var(--muted); display: block; margin-top: 6px; }
+.map-img { width: 100%; height: 160px; border-radius: 9px; border: 1px solid var(--border);
+           object-fit: cover; display: block; margin-bottom: 10px;
+           background: var(--pri-light); }
+.map-btn { display: inline-flex; align-items: center; gap: 7px;
+           background: var(--pri); color: var(--white); text-decoration: none;
+           font-size: .82rem; font-weight: 700; padding: 9px 16px;
+           border-radius: 8px; }
+.map-btn:hover { background: var(--pri-dark); }
+
+/* ── General notes ── */
+.gnotes { background: var(--bg); border-radius: 10px; padding: 14px 16px;
+          margin-top: 14px; font-size: .8rem; color: var(--muted); line-height: 1.8; }
+.gnotes strong { color: var(--text); }
+
+/* ── Footer ── */
+.ftr { text-align: center; padding: 24px 16px; font-size: .7rem; color: var(--muted); line-height: 1.9; }
+.ftr a { color: var(--pri); text-decoration: none; }
+
+@media print {
+  body { background: white; }
+  .sel-card { display: none; }
+  .out-card, .hdr { box-shadow: none; border: none; }
+  .map-img { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>Dr. Héctor Hugo Barragán Córdova</h1>
+  <div class="esp">Medicina Interna &nbsp;·&nbsp; Gastroenterología &nbsp;·&nbsp; Endoscopia Gastrointestinal</div>
+  <div class="ced">Cédula Prof. 4784900 &nbsp;·&nbsp; Esp. 7876212 &nbsp;·&nbsp; Esp. 8025889</div>
+  <div class="pills">
+    <span class="pill">🏥 Ángeles Universidad</span>
+    <span class="pill">🏥 Ángeles Pedregal</span>
+    <span class="pill">🏥 San Ángel Inn HMG</span>
+    <span class="pill">🏥 Gastrologen</span>
+  </div>
+  <div class="contact">
+    📞 55&nbsp;5568-7058 &nbsp;·&nbsp; 55&nbsp;3683-7574 &nbsp;·&nbsp; 📱 55&nbsp;3204-8657<br>
+    <a href="https://wa.me/525532048657?text=Hola%20Dr.%20Barragán%2C%20tengo%20una%20pregunta%20sobre%20mi%20preparación">💬 Escribir al Dr. por WhatsApp</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ── Selectors ── -->
+  <div class="sel-card">
+    <h2>🔬 Generar instrucciones de preparación para colonoscopia</h2>
+
+    <div class="fg">
+      <span class="lbl">Laxante indicado</span>
+      <select id="sx" onchange="gen()">
+        <option value="">— Seleccione —</option>
+        <option value="nu">Nulytely</option>
+        <option value="pp">Picoprep</option>
+        <option value="lx">Lactulax</option>
+      </select>
+    </div>
+
+    <div class="row2">
+      <div class="fg">
+        <span class="lbl">Día del procedimiento</span>
+        <select id="sd" onchange="gen()">
+          <option value="">— Día —</option>
+          <option value="1">Lunes</option>
+          <option value="2">Martes</option>
+          <option value="3">Miércoles</option>
+          <option value="4">Jueves</option>
+          <option value="5">Viernes</option>
+          <option value="6">Sábado</option>
+          <option value="0">Domingo</option>
+        </select>
+      </div>
+      <div class="fg">
+        <span class="lbl">Hora del procedimiento</span>
+        <select id="sh" onchange="gen()">
+          <option value="">— Hora —</option>
+          <option value="480">8:00 am</option>
+          <option value="540">9:00 am</option>
+          <option value="600">10:00 am</option>
+          <option value="660">11:00 am</option>
+          <option value="720">12:00 pm</option>
+          <option value="780">1:00 pm</option>
+          <option value="840">2:00 pm</option>
+          <option value="900">3:00 pm</option>
+          <option value="960">4:00 pm</option>
+          <option value="1020">5:00 pm</option>
+          <option value="1080">6:00 pm</option>
+          <option value="1140">7:00 pm</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fg">
+      <span class="lbl">Lugar del procedimiento</span>
+      <select id="sl" onchange="gen()">
+        <option value="">— Seleccione —</option>
+        <option value="gastrologen">Gastrologen</option>
+        <option value="san-angel">San Ángel Inn HMG</option>
+        <option value="angeles-uni">Hospital Ángeles Universidad</option>
+        <option value="angeles-ped">Ángeles Pedregal</option>
+      </select>
+    </div>
+
+    <!-- ── Add-ons ── -->
+    <div class="addons-wrap">
+      <div class="addons-lbl">Opciones adicionales</div>
+
+      <div class="addon-row">
+        <label class="tog">
+          <input type="checkbox" id="ck-liberan" onchange="gen()">
+          <span class="tog-track"></span>
+        </label>
+        <div class="addon-txt">
+          <strong>Liberan (simeticona 80 mg)</strong>
+          <span>Reduce gases</span>
+        </div>
+      </div>
+
+      <div class="addon-row">
+        <label class="tog">
+          <input type="checkbox" id="ck-senokot" onchange="gen()">
+          <span class="tog-track"></span>
+        </label>
+        <div class="addon-txt">
+          <strong>Senokot F (senósidos 8.6 mg)</strong>
+          <span>Para pacientes con estreñimiento</span>
+        </div>
+      </div>
+
+      <div class="addon-row">
+        <label class="tog">
+          <input type="checkbox" id="ck-dieta" onchange="gen()">
+          <span class="tog-track"></span>
+        </label>
+        <div class="addon-txt">
+          <strong>Quiero ejemplos de dieta</strong>
+          <span>Ver alimentos permitidos y no permitidos en cada etapa</span>
+        </div>
+      </div>
+
+      <div class="addon-row">
+        <label class="tog">
+          <input type="checkbox" id="ck-efectos" onchange="gen()">
+          <span class="tog-track"></span>
+        </label>
+        <div class="addon-txt">
+          <strong>¿Qué puede pasar al tomar el laxante?</strong>
+          <span>Síntomas frecuentes y qué hacer</span>
+        </div>
+      </div>
+
+      <div class="addon-row">
+        <label class="tog">
+          <input type="checkbox" id="ck-medicamentos" onchange="gen()">
+          <span class="tog-track"></span>
+        </label>
+        <div class="addon-txt">
+          <strong>Medicamentos de uso crónico</strong>
+          <span>Instrucciones para el día del procedimiento</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Output ── -->
+  <div class="out-card" id="out">
+    <div class="empty">
+      <span class="ico">🩺</span>
+      Seleccione el laxante, día, hora y lugar del procedimiento<br>para generar las instrucciones personalizadas.
+    </div>
+  </div>
+
+</div>
+
+<div class="ftr">
+  Dr. Héctor Hugo Barragán Córdova &nbsp;·&nbsp; Medicina Interna · Gastroenterología · Endoscopia Gastrointestinal<br>
+  📞 55 5568-7058 &nbsp;·&nbsp; 55 3683-7574 &nbsp;·&nbsp; 📱 55 3204-8657<br>
+  <a href="https://wa.me/525532048657">💬 WhatsApp: 55 3204-8657</a>
+</div>
+
+<script>
+// ── Constants ────────────────────────────────────────────────────────────────
+
+const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+// Procedure time thresholds (minutes from midnight)
+// Mode selection (evaluated in order):
+//   allEvening  proc < 600  (< 10 am)  → all prep previous evening, no morning dose
+//   earlySplit  proc ≤ 720  (≤ 12 pm)  → split; dose-2 starts no earlier than 6 am
+//   overnight   proc ≤ 840  (≤  2 pm)  → 1-day overnight split
+//   sameDay     proc > 840  (>  2 pm)  → both doses morning of procedure
+const T_ALL_EVENING = 10 * 60;
+const T_EARLY_SPLIT = 12 * 60;
+const T_OVERNIGHT   = 14 * 60;
+const MIN_D2_START  =  6 * 60;  // no dose before 6 am
+
+const LOCS = {
+  'gastrologen': {
+    name: 'Gastrologen', address: 'Av. San Jerónimo 390',
+    lat: 19.332794, lng: -99.202026,
+    det: 'La clínica se encuentra en el <strong>tercer piso</strong> del edificio.',
+    park: '🅿️ No hay estacionamiento para pacientes. Se recomienda Fantasías Miguel (edificio contiguo). La clínica solo cuenta con un espacio reservado para personas con problemas de movilidad.',
+    arrival: 30
+  },
+  'san-angel': {
+    name: 'San Ángel Inn HMG', address: 'Árbol del Fuego #80',
+    lat: 19.328581, lng: -99.142693,
+    det: 'Endoscopia está ubicada en la <strong>planta baja</strong> del hospital, en la policlínica (junto al comedor del hospital).',
+    park: null, arrival: 60
+  },
+  'angeles-uni': {
+    name: 'Hospital Ángeles Universidad', address: 'Av. Universidad 1080',
+    lat: 19.365055, lng: -99.168236,
+    det: 'El registro es en la <strong>planta baja</strong>, en admisión hospitalaria.',
+    park: null, arrival: 60
+  },
+  'angeles-ped': {
+    name: 'Ángeles Pedregal', address: 'Camino a Santa Teresa 1055',
+    lat: 19.312122, lng: -99.220955,
+    det: 'Endoscopia está ubicada en la <strong>planta baja</strong>, junto a urgencias.',
+    park: null, arrival: 60
+  }
+};
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function prev(d)  { return (d + 6) % 7; }
+function prev2(d) { return (d + 5) % 7; }
+
+function fmt(min) {
+  min = ((min % 1440) + 1440) % 1440;
+  const h = Math.floor(min / 60), m = min % 60;
+  const p = h < 12 ? 'am' : 'pm';
+  const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
+  const ms = m === 0 ? '' : ':' + String(m).padStart(2, '0');
+  return h12 + ms + ' ' + p;
+}
+
+function earlyHour(min) {
+  return Math.floor(((min % 1440) + 1440) % 1440 / 60) < 5;
+}
+
+// ── Diet examples ─────────────────────────────────────────────────────────────
+
+function dietBajaFibra() {
+  return `<details class="diet-ex">
+    <summary>🥗 Ver ejemplos de dieta baja en fibra</summary>
+    <div class="dex-body">
+      <p><strong>Puede consumir:</strong></p>
+      <ul>
+        <li>Pan blanco, tortillas de harina, arroz blanco, pasta simple, papa sin cáscara</li>
+        <li>Pollo o pechuga al vapor/asado, pescado blanco, atún en agua, huevo en cualquier preparación</li>
+        <li>Caldo de pollo o res sin verduras, sopas de pasta sin verduras</li>
+        <li>Queso fresco o manchego en poca cantidad</li>
+        <li>Gelatina de agua, paleta de agua, Ensure o batido de proteína</li>
+      </ul>
+      <p style="margin-top:8px"><strong>Debe evitar:</strong></p>
+      <ul>
+        <li>Frutas (incluyendo jugos con pulpa)</li>
+        <li>Verduras, ensaladas, chiles</li>
+        <li>Leguminosas: frijoles, lentejas, garbanzos, habas, chicharos</li>
+        <li>Pan integral, avena, granola, tortilla de maíz en exceso</li>
+        <li>Semillas: chía, linaza, nueces, almendras</li>
+        <li>Carnes grasosas o procesadas: chorizo, salchicha, longaniza</li>
+        <li>Alimentos fritos o muy condimentados</li>
+      </ul>
+    </div>
+  </details>`;
+}
+
+function dietLiquidos() {
+  return `<details class="diet-ex">
+    <summary>💧 Ver ejemplos de dieta líquida clara</summary>
+    <div class="dex-body">
+      <p><strong>Líquidos permitidos:</strong></p>
+      <ul>
+        <li>Agua natural o mineral sin sabor</li>
+        <li>Té sin leche: manzanilla, menta, hierbabuena, jengibre</li>
+        <li>Café negro (sin leche ni crema)</li>
+        <li>Jugos sin pulpa: manzana, pera o uva blanca (sin colorante rojo ni morado)</li>
+        <li>Caldo de pollo o res bien colado, sin grasa ni verduras</li>
+        <li>Gelatina de agua transparente (sin colorantes rojos o morados)</li>
+        <li>Gatorade o suero oral (no rojo ni morado)</li>
+        <li>Ensure o batido de proteína</li>
+      </ul>
+      <p style="margin-top:8px"><strong>No permitidos:</strong></p>
+      <ul>
+        <li>Leche, yogur, crema, batidos con leche</li>
+        <li>Jugos con pulpa o con colorante rojo/morado</li>
+        <li>Sopas con verduras o fideos</li>
+        <li>Bebidas con alcohol</li>
+      </ul>
+    </div>
+  </details>`;
+}
+
+// ── HTML builders ─────────────────────────────────────────────────────────────
+
+function bloque(dia, sub, body) {
+  return `<div class="day-block">
+    <div class="day-lbl"><span class="emo">📅</span><span class="dname">${dia}</span><span class="dsub">${sub}</span></div>
+    ${body}
+  </div>`;
+}
+
+function bPrep(titulo, cuerpo) {
+  return `<div class="box bx-prep"><strong>💊 ${titulo}</strong><br>${cuerpo}</div>`;
+}
+
+function bStop(hora, nota) {
+  return `<div class="box bx-stop">🚫 <strong>Ayuno a partir de las ${hora}:</strong> ${nota}</div>`;
+}
+
+function bLib(texto) {
+  return `<div class="box bx-lib">💊 <strong>Liberan:</strong> ${texto}</div>`;
+}
+
+function bSenokot(d1StartMin) {
+  const senTime = d1StartMin - 3 * 60;  // 3 h before first dose (centre of 2–5 h window)
+  return `<div class="box bx-sen">💊 <strong>Senokot F:</strong> Tome <strong>4 tabletas</strong> a las <strong>${fmt(senTime)}</strong>, tres horas antes de iniciar la primera toma del laxante.</div>`;
+}
+
+function bEarly(hora) {
+  return `<div class="bx-early">⚠️ La segunda toma inicia a las ${hora}. Esto requiere levantarse muy temprano — consúltenos si prefiere otra opción de preparación.</div>`;
+}
+
+function citaSection(d0, horaFmt, locKey, proc) {
+  const L = LOCS[locKey];
+  if (!L) return '';
+  const gmaps = `https://www.google.com/maps/search/?api=1&query=${L.lat},${L.lng}`;
+  const imgSrc = `https://staticmap.openstreetmap.de/staticmap.php?center=${L.lat},${L.lng}&zoom=15&size=640x220&markers=${L.lat},${L.lng},red-pushpin`;
+  // For Gastrologen: hide parking note for procedures at 5 pm+ (Fantasías Miguel closes ~7 pm)
+  const hidePark = locKey === 'gastrologen' && proc >= 17 * 60;
+  const parkHtml = (L.park && !hidePark) ? `<span class="loc-park">${L.park}</span>` : '';
+  return `
+  <div class="appt">
+    <h3>📋 Detalles del procedimiento</h3>
+    <div class="arow">📅 <strong>${d0}</strong></div>
+    <div class="arow">🕐 Cita a las <strong>${horaFmt}</strong> — llegar <strong>${L.arrival} minutos antes</strong></div>
+    <div class="arow">📍 <strong>${L.name}</strong> &nbsp;·&nbsp; <span style="font-size:.83rem;opacity:.85">${L.address}</span></div>
+  </div>
+  <div class="loc-card">
+    <div class="loc-det">${L.det}${parkHtml}</div>
+    <img class="map-img" src="${imgSrc}" alt="Mapa de ${L.name}" loading="lazy"
+         onerror="this.style.display='none'">
+    <a href="${gmaps}" target="_blank" rel="noopener noreferrer" class="map-btn">🗺️ Abrir en Google Maps</a>
+  </div>`;
+}
+
+function notasGen() {
+  return `<div class="gnotes">
+    <strong>Indicaciones generales</strong><br>
+    • Acuda con un acompañante adulto.<br>
+    • No conduzca el resto del día por efecto de la sedación.<br>
+    • Si toma medicamentos de rutina, consúltenos si debe tomarlos ese día.
+  </div>`;
+}
+
+// ── Nulytely ──────────────────────────────────────────────────────────────────
+// Modes:
+//   allEvening  < 10 am  → all 4 L previous evening (no morning dose)
+//   earlySplit  ≤ 12 pm  → split; dose-2 starts ≥ 6 am; volumes computed from available time
+//   overnight   ≤  2 pm  → 1-day, dose-1 prev evening 7 pm + dose-2 morning
+//   sameDay     >  2 pm  → both doses morning of procedure
+
+function genNulytely(dIdx, proc, lib, sen, diet) {
+  const d0 = DIAS[dIdx], d1 = DIAS[prev(dIdx)], d2 = DIAS[prev2(dIdx)];
+
+  const allEvening  = proc < T_ALL_EVENING;
+  const earlySplit  = !allEvening && proc <= T_EARLY_SPLIT;
+  const sameDay     = proc > T_OVERNIGHT;
+  // overnight = the remaining case (1–2 pm)
+
+  const ayuno = proc - 3 * 60;  // always 3 h before proc
+
+  const libBox = lib
+    ? bLib('Tome <strong>2 tabletas masticables antes de cada litro</strong> del preparado (2 tabletas al empezar cada litro, en ambas tomas).')
+    : '';
+
+  let h, d1ini, d1fin, d2ini, d2fin;
+
+  // ────────────────────────────────────────────────
+  // ALL-EVENING  (proc < 10 am)
+  // Both doses on D-1 evening; no morning dose
+  // ────────────────────────────────────────────────
+  if (allEvening) {
+    // Dose 1: 2 L  6:00 pm–8:00 pm
+    // Dose 2: 2 L  8:30 pm–10:30 pm
+    const ae1ini = 18 * 60, ae1fin = 20 * 60;
+    const ae2ini = 20 * 60 + 30, ae2fin = 22 * 60 + 30;
+    const senBox = sen ? bSenokot(ae1ini) : '';
+
+    h = `<div class="prep-title">Preparación para Colonoscopia con Nulytely${lib?' + Liberan':''}${sen?' + Senokot F':''}
+      <small>Preparación completa la tarde/noche previa · procedimiento muy temprano</small>
+    </div>`;
+
+    h += bloque(d1, '(un día antes — todo el laxante esta noche)', `
+      <p class="instr"><strong>Dieta baja en fibra:</strong> Evite frutas, verduras, legumbres y granos enteros. Mantenga buena hidratación durante el día.</p>
+      ${diet ? dietBajaFibra() : ''}
+      <p class="instr"><strong>A partir de las 6:00 pm:</strong> Solo líquidos claros: agua, té sin leche, café negro, jugos sin pulpa (sin rojo ni morado), caldo claro y gelatina de agua.</p>
+      ${diet ? dietLiquidos() : ''}
+      ${senBox}
+      ${libBox}
+      ${bPrep(`Primera toma — ${d1} ${fmt(ae1ini)}`,
+        `Disuelva 2 sobres de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
+         Beba los 2 litros de ${fmt(ae1ini)} a ${fmt(ae1fin)}.`)}
+      ${bPrep(`Segunda toma — ${d1} ${fmt(ae2ini)}`,
+        `Disuelva los 2 sobres restantes de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
+         Beba los 2 litros de ${fmt(ae2ini)} a ${fmt(ae2fin)}.`)}
+    `);
+
+    h += bloque(d0, '(día del procedimiento)', `
+      <p class="instr">No tome más laxante. Puede continuar con líquidos claros hasta 2 horas antes del procedimiento.</p>
+      ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
+    `);
+
+  // ────────────────────────────────────────────────
+  // EARLY SPLIT  (10 am – 12 pm)
+  // Dose-2 starts at max(6 am, proc–5h); volume calculated from available time
+  // ────────────────────────────────────────────────
+  } else if (earlySplit) {
+    d2ini = Math.max(MIN_D2_START, proc - 5 * 60);
+    d2fin = ayuno;
+    const d2Liters = Math.min(2, Math.floor((d2fin - d2ini) / 60));  // 1 or 2 L
+    const d1Liters = 4 - d2Liters;                                    // 2 or 3 L
+    d1ini = 18 * 60;                                                   // 6 pm prev evening
+    d1fin = d1ini + d1Liters * 60;
+    const senBox = sen ? bSenokot(d1ini) : '';
+
+    const splitLabel = `${d1Liters} L noche anterior + ${d2Liters} L matutino`;
+
+    h = `<div class="prep-title">Preparación para Colonoscopia con Nulytely${lib?' + Liberan':''}${sen?' + Senokot F':''}
+      <small>Dosis dividida (${splitLabel}) · 1 día de preparación dietética</small>
+    </div>`;
+
+    h += bloque(d1, '(un día antes)', `
+      <p class="instr"><strong>Dieta baja en fibra:</strong> Evite frutas, verduras, legumbres y granos enteros. Mantenga buena hidratación durante el día.</p>
+      ${diet ? dietBajaFibra() : ''}
+      <p class="instr"><strong>A partir de las 6:00 pm:</strong> Solo líquidos claros: agua, té sin leche, café negro, jugos sin pulpa (sin rojo ni morado), caldo claro y gelatina de agua.</p>
+      ${diet ? dietLiquidos() : ''}
+      ${senBox}
+      ${libBox}
+      ${bPrep(`Primera toma — ${d1} ${fmt(d1ini)}`,
+        `Disuelva ${d1Liters} sobre${d1Liters>1?'s':''} de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
+         Beba los ${d1Liters} litros gradualmente de ${fmt(d1ini)} a ${fmt(d1fin)}.`)}
+    `);
+
+    h += bloque(d0, '(día del procedimiento)', `
+      ${bPrep(`Segunda toma — ${d0} ${fmt(d2ini)}`,
+        `Disuelva ${d2Liters} sobre${d2Liters>1?'s':''} de Nulytely en ${d2Liters} litro${d2Liters>1?'s':''} de Gatorade (no rojo) o agua.<br>
+         Beba gradualmente de ${fmt(d2ini)} a ${fmt(d2fin)}.`)}
+      ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
+    `);
+
+  // ────────────────────────────────────────────────
+  // SAME DAY  (> 2 pm)
+  // Both doses morning of procedure
+  // ────────────────────────────────────────────────
+  } else if (sameDay) {
+    d2fin = ayuno;
+    d2ini = d2fin - 2 * 60;
+    d1fin = d2ini - 60;
+    d1ini = d1fin - 2 * 60;
+    const senBox = sen ? bSenokot(d1ini) : '';
+
+    h = `<div class="prep-title">Preparación para Colonoscopia con Nulytely${lib?' + Liberan':''}${sen?' + Senokot F':''}
+      <small>Ambas dosis el mismo día por la mañana</small>
+    </div>`;
+
+    h += bloque(d1, '(un día antes)', `
+      <p class="instr"><strong>Dieta baja en fibra:</strong> Puede consumir pan blanco, arroz, pasta, carnes magras y sopas sin verduras. Evite frutas, verduras, legumbres y granos enteros.</p>
+      ${diet ? dietBajaFibra() : ''}
+      <p class="instr"><strong>Hidratación:</strong> Tome suficiente agua durante el día.</p>
+      ${senBox}
+    `);
+
+    h += bloque(d0, '(día del procedimiento — ambas dosis por la mañana)', `
+      <p class="instr">Continúe con <strong>líquidos claros</strong> durante la mañana hasta iniciar la primera toma.</p>
+      ${diet ? dietLiquidos() : ''}
+      ${libBox}
+      ${bPrep(`Primera toma — ${d0} ${fmt(d1ini)}`,
+        `Disuelva 2 sobres de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
+         Beba los 2 litros de ${fmt(d1ini)} a ${fmt(d1fin)}.`)}
+      ${bPrep(`Segunda toma — ${d0} ${fmt(d2ini)}`,
+        `Disuelva los 2 sobres restantes de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
+         Beba los 2 litros de ${fmt(d2ini)} a ${fmt(d2fin)}.`)}
+      ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
+    `);
+
+  // ────────────────────────────────────────────────
+  // OVERNIGHT  (1–2 pm)
+  // Dose-1 prev evening 7 pm + dose-2 morning
+  // ────────────────────────────────────────────────
+  } else {
+    d2fin = ayuno;
+    d2ini = d2fin - 2 * 60;
+    d1ini = 19 * 60;   // 7 pm
+    d1fin = d1ini + 2 * 60;
+    const senBox = sen ? bSenokot(d1ini) : '';
+
+    h = `<div class="prep-title">Preparación para Colonoscopia con Nulytely${lib?' + Liberan':''}${sen?' + Senokot F':''}
+      <small>1 día de preparación dietética · dosis nocturna + matutina</small>
+    </div>`;
+
+    h += bloque(d1, '(un día antes)', `
+      <p class="instr"><strong>Dieta baja en fibra:</strong> Puede consumir pan blanco, arroz, pasta, carnes magras y sopas sin verduras.</p>
+      ${diet ? dietBajaFibra() : ''}
+      <p class="instr"><strong>A partir de las 6:00 pm:</strong> Solo líquidos claros: agua, té sin leche, jugos sin pulpa (sin rojo ni morado), gelatina de agua, Ensure, batido de proteína o caldo de pollo.</p>
+      ${diet ? dietLiquidos() : ''}
+      ${senBox}
+      ${libBox}
+      ${bPrep(`Primera toma — ${d1} ${fmt(d1ini)}`,
+        `Disuelva 2 sobres de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
+         Beba los 2 litros de ${fmt(d1ini)} a ${fmt(d1fin)}.`)}
+    `);
+
+    h += bloque(d0, '(día del procedimiento)', `
+      <p class="instr">Continúe con <strong>líquidos claros</strong> durante la mañana hasta antes de la segunda toma.</p>
+      ${bPrep(`Segunda toma — ${d0} ${fmt(d2ini)}`,
+        `Disuelva los 2 sobres restantes de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
+         Beba los 2 litros de ${fmt(d2ini)} a ${fmt(d2fin)}.`)}
+      ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
+    `);
+  }
+
+  return h;
+}
+
+// ── Picoprep ─────────────────────────────────────────────────────────────────
+// allEvening  < 10 am  → both sachets previous evening
+// overnight   ≤  2 pm  → sachet-1 prev evening 7 pm + sachet-2 morning
+// sameDay     >  2 pm  → both sachets morning of procedure
+
+function genPicoprep(dIdx, proc, lib, sen, diet) {
+  const d0 = DIAS[dIdx], d1 = DIAS[prev(dIdx)], d2 = DIAS[prev2(dIdx)];
+  const allEvening = proc < T_ALL_EVENING;
+  const sameDay    = proc > T_OVERNIGHT;
+
+  const d2sach = proc - 3.5 * 60;
+  const d2agua = proc - 2 * 60;
+  const ayuno  = d2agua;
+
+  const libD1 = lib ? bLib('Tome <strong>4 tabletas masticables de Liberan</strong> antes de esta toma.') : '';
+  const libD2 = lib ? bLib('Tome <strong>4 tabletas masticables de Liberan</strong> antes de esta toma.') : '';
+
+  const ppMeals = `
+    <p class="instr"><strong>Desayuno:</strong> Dieta baja en fibra — evite frutas, verduras, legumbres, granos enteros y semillas.</p>
+    <p class="instr"><strong>Comida:</strong> Dieta baja en fibra.</p>
+    ${diet ? dietBajaFibra() : ''}
+    <p class="instr"><strong>Cena:</strong> Solo líquidos claros — agua, té sin leche, caldos colados, jugos sin pulpa (sin rojo ni morado), gelatina de agua.</p>
+    ${diet ? dietLiquidos() : ''}`;
+
+  let h;
+
+  // ── ALL EVENING ──
+  if (allEvening) {
+    const ae1sach = 18 * 60, ae1agua = ae1sach + 90;  // 6 pm sachet, water until 7:30 pm
+    const ae2sach = 20 * 60, ae2agua = ae2sach + 90;  // 8 pm sachet, water until 9:30 pm
+    const senBox = sen ? bSenokot(ae1sach) : '';
+
+    h = `<div class="prep-title">Preparación para Colonoscopia con Picoprep${lib?' + Liberan':''}${sen?' + Senokot F':''}
+      <small>Preparación completa la tarde/noche previa · procedimiento muy temprano</small>
+    </div>`;
+
+    h += bloque(d1, '(un día antes — todo el laxante esta noche)', `
+      ${ppMeals}
+      ${senBox}
+      ${libD1}
+      ${bPrep(`Primera toma — ${d1} ${fmt(ae1sach)}`,
+        `Disuelva un sobre de Picoprep en un vaso de agua fría (150–200 ml) y tómelo completo.<br>
+         Durante la siguiente hora y media, beba 1.5 litros de agua o té claro (hasta las ${fmt(ae1agua)}).`)}
+      ${libD2}
+      ${bPrep(`Segunda toma — ${d1} ${fmt(ae2sach)}`,
+        `Disuelva el segundo sobre de Picoprep en un vaso de agua fría (150–200 ml) y tómelo completo.<br>
+         Durante la siguiente hora y media, beba 1.5 litros de agua o té claro (hasta las ${fmt(ae2agua)}).`)}
+    `);
+
+    h += bloque(d0, '(día del procedimiento)', `
+      <p class="instr">No tome más laxante. Puede continuar con líquidos claros hasta 2 horas antes del procedimiento.</p>
+      ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
+    `);
+
+  // ── SAME DAY ──
+  } else if (sameDay) {
+    const d1agua = d2sach - 60;
+    const d1sach = d1agua - 90;
+    const senBox = sen ? bSenokot(d1sach) : '';
+
+    h = `<div class="prep-title">Preparación para Colonoscopia con Picoprep${lib?' + Liberan':''}${sen?' + Senokot F':''}
+      <small>Ambas dosis el mismo día por la mañana</small>
+    </div>`;
+
+    h += bloque(d1, '(un día antes)', `
+      ${ppMeals}
+    `);
+
+    h += bloque(d0, '(día del procedimiento — ambas dosis por la mañana)', `
+      <p class="instr">Continúe con <strong>líquidos claros</strong> hasta iniciar la primera toma.</p>
+      ${senBox}
+      ${libD1}
+      ${bPrep(`Primera toma — ${d0} ${fmt(d1sach)}`,
+        `Disuelva un sobre de Picoprep en un vaso de agua fría (150–200 ml) y tómelo completo.<br>
+         Durante la siguiente hora y media, beba 1.5 litros de agua o té claro (hasta las ${fmt(d1agua)}).`)}
+      ${libD2}
+      ${bPrep(`Segunda toma — ${d0} ${fmt(d2sach)}`,
+        `Disuelva el segundo sobre de Picoprep en un vaso de agua fría (150–200 ml) y tómelo completo.<br>
+         Durante la siguiente hora y media, beba 1.5 litros de agua o té claro (hasta las ${fmt(d2agua)}).`)}
+      ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
+    `);
+
+  // ── OVERNIGHT ──
+  } else {
+    const d1sach = 19 * 60, d1agua = d1sach + 90;
+    const senBox = sen ? bSenokot(d1sach) : '';
+
+    h = `<div class="prep-title">Preparación para Colonoscopia con Picoprep${lib?' + Liberan':''}${sen?' + Senokot F':''}
+      <small>Dosis dividida · sachet nocturno + matutino</small>
+    </div>`;
+
+    h += bloque(d1, '(un día antes)', `
+      ${ppMeals}
+      ${senBox}
+      ${libD1}
+      ${bPrep(`Primera toma — ${d1} 7:00 pm`,
+        `Disuelva un sobre de Picoprep en un vaso de agua fría (150–200 ml) y tómelo completo.<br>
+         Durante la siguiente hora y media, beba 1.5 litros de agua o té claro (hasta las ${fmt(d1agua)}).`)}
+    `);
+
+    h += bloque(d0, '(día del procedimiento)', `
+      ${d2sach > 7 * 60 ? '<p class="instr">Continúe con <strong>líquidos claros</strong> durante la mañana hasta antes de la segunda toma.</p>' : ''}
+      ${libD2}
+      ${bPrep(`Segunda toma — ${d0} ${fmt(d2sach)}`,
+        `Disuelva el segundo sobre de Picoprep en un vaso de agua fría (150–200 ml) y tómelo completo.<br>
+         Durante la siguiente hora y media, beba 1.5 litros de agua o té claro (hasta las ${fmt(d2agua)}).`)}
+      ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
+      ${earlyHour(d2sach) ? bEarly(fmt(d2sach)) : ''}
+    `);
+  }
+
+  return h;
+}
+
+// ── Lactulax ──────────────────────────────────────────────────────────────────
+// allEvening  < 10 am  → both doses previous evening
+// overnight   ≤  2 pm  → dose-1 prev evening 6 pm + dose-2 morning
+// sameDay     >  2 pm  → both doses morning of procedure
+
+function genLactulax(dIdx, proc, lib, sen, diet) {
+  const d0 = DIAS[dIdx], d1 = DIAS[prev(dIdx)];
+  const allEvening = proc < T_ALL_EVENING;
+  const sameDay    = proc > T_OVERNIGHT;
+
+  const ayuno = proc - 2 * 60;
+  const d2ini = proc - 4 * 60, d2fin = d2ini + 90;
+
+  const libD1 = lib ? bLib('Tome <strong>4 tabletas masticables de Liberan</strong> antes de iniciar esta toma.') : '';
+  const libD2 = lib ? bLib('Tome <strong>4 tabletas masticables de Liberan</strong> antes de iniciar esta toma.') : '';
+
+  let h;
+
+  const laxInstr = (dia, tIni, tFin) =>
+    bPrep(`Toma — ${dia} ${fmt(tIni)}`,
+      `Disuelva 125 ml de Lactulax en 750 ml de agua. Beba gradualmente,
+       <strong>un vaso cada 15 minutos</strong>, hasta terminar (aprox. ${fmt(tFin)}).`);
+
+  // ── ALL EVENING ──
+  if (allEvening) {
+    const ae1ini = 18 * 60, ae1fin = ae1ini + 90;  // 6:00 pm → 7:30 pm
+    const ae2ini = 20 * 60, ae2fin = ae2ini + 90;  // 8:00 pm → 9:30 pm
+    const senBox = sen ? bSenokot(ae1ini) : '';
+
+    h = `<div class="prep-title">Preparación para Colonoscopia con Lactulax${lib?' + Liberan':''}${sen?' + Senokot F':''}
+      <small>Preparación completa la tarde/noche previa · procedimiento muy temprano</small>
+    </div>`;
+
+    h += bloque(d1, '(un día antes — todo el laxante esta noche)', `
+      <p class="instr"><strong>Dieta baja en fibra:</strong> Evite frutas, verduras, leguminosas, granos enteros y semillas.</p>
+      ${diet ? dietBajaFibra() : ''}
+      <p class="instr"><strong>Hidratación:</strong> Tome suficiente agua durante el día.</p>
+      <p class="instr"><strong>A partir de las 5:00 pm:</strong> Solo líquidos claros.</p>
+      ${diet ? dietLiquidos() : ''}
+      ${senBox}
+      ${libD1}
+      ${laxInstr(d1, ae1ini, ae1fin)}
+      ${libD2}
+      ${laxInstr(d1, ae2ini, ae2fin)}
+    `);
+
+    h += bloque(d0, '(día del procedimiento)', `
+      <p class="instr">No tome más laxante. Puede continuar con líquidos claros hasta 2 horas antes del procedimiento.</p>
+      ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
+    `);
+
+  // ── SAME DAY ──
+  } else if (sameDay) {
+    const d1ini = d2ini - 60 - 90;
+    const d1fin = d1ini + 90;
+    const senBox = sen ? bSenokot(d1ini) : '';
+
+    h = `<div class="prep-title">Preparación para Colonoscopia con Lactulax${lib?' + Liberan':''}${sen?' + Senokot F':''}
+      <small>Ambas dosis el mismo día por la mañana</small>
+    </div>`;
+
+    h += bloque(d1, '(un día antes)', `
+      <p class="instr"><strong>Dieta baja en fibra:</strong> Evite frutas, verduras, leguminosas, granos enteros y semillas.</p>
+      ${diet ? dietBajaFibra() : ''}
+      <p class="instr"><strong>Hidratación:</strong> Tome suficiente agua durante el día.</p>
+      ${senBox}
+    `);
+
+    h += bloque(d0, '(día del procedimiento — ambas dosis por la mañana)', `
+      <p class="instr">Continúe con <strong>líquidos claros</strong> durante la mañana hasta iniciar la primera toma.</p>
+      ${diet ? dietLiquidos() : ''}
+      ${libD1}
+      ${laxInstr(d0, d1ini, d1fin)}
+      ${libD2}
+      ${laxInstr(d0, d2ini, d2fin)}
+      ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
+    `);
+
+  // ── OVERNIGHT ──
+  } else {
+    const d1ini = 18 * 60, d1fin = d1ini + 90;
+    const senBox = sen ? bSenokot(d1ini) : '';
+
+    h = `<div class="prep-title">Preparación para Colonoscopia con Lactulax${lib?' + Liberan':''}${sen?' + Senokot F':''}
+      <small>Dosis dividida · toma nocturna + matutina</small>
+    </div>`;
+
+    h += bloque(d1, '(un día antes)', `
+      <p class="instr"><strong>Dieta baja en fibra:</strong> Evite frutas, verduras, leguminosas, granos enteros y semillas.</p>
+      ${diet ? dietBajaFibra() : ''}
+      <p class="instr"><strong>Hidratación:</strong> Tome suficiente agua durante el día.</p>
+      <p class="instr"><strong>A partir de las 5:00 pm:</strong> Solo líquidos claros.</p>
+      ${diet ? dietLiquidos() : ''}
+      ${senBox}
+      ${libD1}
+      ${laxInstr(d1, d1ini, d1fin)}
+    `);
+
+    h += bloque(d0, '(día del procedimiento)', `
+      ${d2ini > 7 * 60 ? '<p class="instr">Continúe con <strong>líquidos claros</strong> durante la mañana hasta antes de la segunda toma.</p>' : ''}
+      ${libD2}
+      ${laxInstr(d0, d2ini, d2fin)}
+      ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
+      ${earlyHour(d2ini) ? bEarly(fmt(d2ini)) : ''}
+    `);
+  }
+
+  return h;
+}
+
+// ── Side-effects guide ────────────────────────────────────────────────────────
+
+function sideEffectsHTML() {
+  const det = (title, body) =>
+    `<details class="info-det"><summary>${title}</summary><div>${body}</div></details>`;
+  return `<div class="info-card eff-card">
+    <span class="info-title">💬 ¿Qué puede pasar al tomar el laxante?</span>
+    ${det('Náuseas',
+      'Es el efecto adverso más frecuente con los laxantes de alto volumen. <strong>Qué hacer:</strong> Beba más despacio — haga pausas de 15–30 minutos. Tome el preparado frío y con popote. Si tiene disponible, tome <strong>metoclopramida 10 mg</strong> antes de iniciar la toma (puede repetirse hasta cada 8 horas). Si presenta vómito persistente (más de 2 episodios) comuníquese con su médico.')}
+    ${det('Distensión · gases · flatulencia',
+      'Normal durante la limpieza intestinal. <strong>Qué hacer:</strong> Camine unos minutos entre dosis — el movimiento ayuda a movilizar el gas. Si tiene indicado Liberan, asegúrese de tomarlo antes de cada dosis.')}
+    ${det('Escalofríos · sensación de frío',
+      'Ocurre al ingerir un volumen alto de líquido en poco tiempo. <strong>Qué hacer:</strong> Prepare el laxante a temperatura ambiente o ligeramente frío (no helado). Puede cubrirse con una cobija mientras lo toma.')}
+    ${det('Sabor desagradable (principalmente Nulytely)',
+      '<strong>Qué hacer:</strong> Mezcle con Gatorade de limón o naranja en lugar de agua. Beba con popote. Refrigere la mezcla — el frío mejora el sabor. Puede chupar un limón o un caramelo sin azúcar entre sorbo y sorbo.')}
+    ${det('Cólicos o malestar abdominal leve',
+      'Señal de que el intestino está siendo estimulado — es esperado. <strong>Qué hacer:</strong> Reduzca la velocidad de ingesta y haga pausas breves. El malestar suele ceder al evacuar.')}
+    ${det('Mareo · debilidad',
+      'Puede ocurrir por el ayuno o la pérdida de líquidos. <strong>Qué hacer:</strong> Beba agua simple entre dosis si aún puede tomar líquidos. Descanse y evite levantarse bruscamente.')}
+    ${det('🚨 Cuándo llamar a su médico de inmediato',
+      '• Vómito persistente que le impide terminar el preparado<br>• Dolor abdominal severo (más que cólicos leves)<br>• Sangrado rectal<br>• Mareo intenso o desmayo<br>• No ha podido tomar más de la mitad del preparado')}
+  </div>`;
+}
+
+// ── Chronic medications guide ─────────────────────────────────────────────────
+
+function medicamentosHTML() {
+  const det = (title, body) =>
+    `<details class="info-det"><summary>${title}</summary><div>${body}</div></details>`;
+  return `<div class="info-card med-card">
+    <span class="info-title">💊 Medicamentos de uso crónico</span>
+    <p style="font-size:.76rem;color:var(--muted);margin-bottom:14px;margin-top:-8px">Instrucciones generales para el día del procedimiento. Ante cualquier duda, consulte con su médico.</p>
+    ${det('Antihipertensivos (pastillas para la presión)',
+      'Tome su dosis habitual en la mañana con un sorbo pequeño de agua. Incluye: lisinopril, enalapril, losartán, valsartán, amlodipino, metoprolol, bisoprolol, verapamilo y similares.')}
+    ${det('Medicamentos para la tiroides (levotiroxina · Eutirox · Synthroid)',
+      'Tome su dosis habitual en ayunas con un sorbo de agua, como de costumbre. No la omita.')}
+    ${det('Aspirina (uso cardioprotector)',
+      'Puede continuar tomándola. No es necesario suspenderla para una colonoscopia diagnóstica de rutina.')}
+    ${det('Protectores de estómago (omeprazol · pantoprazol · lansoprazol · esomeprazol)',
+      'Continúe tomándolos normalmente en la mañana del procedimiento.')}
+    ${det('Estatinas (atorvastatina · rosuvastatina · simvastatina)',
+      'Continúe tomándolas con normalidad.')}
+    ${det('Hipoglucemiantes orales (metformina · glibenclamida · sitagliptina · empagliflozina y similares)',
+      'En general se suspenden el día del procedimiento por el ayuno prolongado. <strong>Consulte con su médico</strong> cuándo retomarlos.')}
+    ${det('Insulina',
+      'Requiere ajuste de dosis el día del procedimiento. <strong>Contacte a su médico con anticipación</strong> — generalmente se reduce la dosis de insulina basal y se suspende la de acción rápida hasta retomar la alimentación.')}
+    ${det('Anticoagulantes (warfarina · rivaroxabán · apixabán · dabigatrán · acenocumarol)',
+      'Generalmente requieren suspenderse con anticipación. <strong>Contacte a su médico lo antes posible para recibir instrucciones personalizadas.</strong> No los suspenda por su cuenta sin indicación médica.')}
+    ${det('AINEs (ibuprofeno · naproxeno · diclofenaco · ketorolaco)',
+      'Evite tomarlos el día del procedimiento. Si los usa de forma crónica para dolor, consúltenos antes de suspenderlos.')}
+    <div class="glp1-box">
+      <div class="glp1-title">⚠️ Agonistas del receptor GLP-1</div>
+      <div class="glp1-sub">Ozempic · Wegovy · Victoza · Saxenda · Trulicity · Mounjaro · Rybelsus</div>
+      <div class="glp1-body">
+        Estos medicamentos <strong>retrasan el vaciamiento gástrico</strong>, lo que puede aumentar el riesgo de aspiración durante la sedación y afectar la calidad de la preparación.<br><br>
+        <strong>Dosis semanal</strong> (semaglutida, dulaglutida, tirzepatida): suspenda <strong>7 días antes</strong> del procedimiento.<br>
+        <strong>Dosis diaria</strong> (liraglutida): suspenda <strong>el día anterior</strong> al procedimiento.<br><br>
+        <strong>Consulte con su médico para confirmar antes de suspender.</strong>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── Main ──────────────────────────────────────────────────────────────────────
+
+function gen() {
+  const sx   = document.getElementById('sx').value;
+  const sd   = document.getElementById('sd').value;
+  const sh   = document.getElementById('sh').value;
+  const sl   = document.getElementById('sl').value;
+  const diet  = document.getElementById('ck-dieta').checked;
+  const lib   = document.getElementById('ck-liberan').checked;
+  const sen   = document.getElementById('ck-senokot').checked;
+  const efect = document.getElementById('ck-efectos').checked;
+  const meds  = document.getElementById('ck-medicamentos').checked;
+  const out   = document.getElementById('out');
+
+  if (!sx || sd === '' || !sh || !sl) {
+    out.innerHTML = `<div class="empty"><span class="ico">🩺</span>Seleccione todos los campos para generar las instrucciones.</div>`;
+    return;
+  }
+
+  const dIdx = parseInt(sd), proc = parseInt(sh);
+  const d0   = DIAS[dIdx];
+
+  let main = '';
+  if      (sx === 'nu') main = genNulytely(dIdx, proc, lib, sen, diet);
+  else if (sx === 'pp') main = genPicoprep(dIdx, proc, lib, sen, diet);
+  else if (sx === 'lx') main = genLactulax(dIdx, proc, lib, sen, diet);
+
+  out.innerHTML = main
+    + citaSection(d0, fmt(proc), sl, proc)
+    + notasGen()
+    + (efect ? sideEffectsHTML()    : '')
+    + (meds  ? medicamentosHTML()   : '');
+}
+</script>
+</body>
+</html>
