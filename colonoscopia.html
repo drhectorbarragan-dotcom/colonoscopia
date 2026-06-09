@@ -190,9 +190,21 @@ details.diet-ex[open] summary::after { transform: rotate(-180deg); }
 .ftr { text-align: center; padding: 24px 16px; font-size: .7rem; color: var(--muted); line-height: 1.9; }
 .ftr a { color: var(--pri); text-decoration: none; }
 
+/* ── Prep section header ── */
+.prep-section-hdr { display: block; font-size: .72rem; font-weight: 800; color: var(--pri-dark);
+                    text-transform: uppercase; letter-spacing: .07em;
+                    margin: 16px 0 4px; padding-top: 14px;
+                    border-top: 1.5px solid var(--pri-light); }
+/* ── PDF button ── */
+.pdf-btn { display: block; background: var(--pri); color: var(--white); border: none;
+           border-radius: 10px; padding: 14px 28px; font-size: .9rem; font-weight: 700;
+           cursor: pointer; width: 100%; box-shadow: 0 2px 8px rgba(12,122,105,.2);
+           margin-top: 14px; }
+.pdf-btn:hover { background: var(--pri-dark); }
+
 @media print {
   body { background: white; }
-  .sel-card { display: none; }
+  .sel-card, #pdf-wrap { display: none !important; }
   .out-card, .hdr { box-shadow: none; border: none; }
   .map-img { display: none; }
 }
@@ -226,9 +238,9 @@ details.diet-ex[open] summary::after { transform: rotate(-180deg); }
       <span class="lbl">Laxante indicado</span>
       <select id="sx" onchange="gen()">
         <option value="">— Seleccione —</option>
-        <option value="nu">Nulytely</option>
-        <option value="pp">Picoprep</option>
-        <option value="lx">Lactulax</option>
+        <option value="nu">Nulytely (macrogol 3350 105g)</option>
+        <option value="pp">Picoprep (picosulfato de sodio 10mg)</option>
+        <option value="lx">Lactulax (lactulosa Jarabe de 10g/15ml)</option>
       </select>
     </div>
 
@@ -287,7 +299,7 @@ details.diet-ex[open] summary::after { transform: rotate(-180deg); }
           <span class="tog-track"></span>
         </label>
         <div class="addon-txt">
-          <strong>Liberan (simeticona 80 mg)</strong>
+          <strong>Liberan (simeticona 50 mg)</strong>
           <span>Reduce gases</span>
         </div>
       </div>
@@ -298,7 +310,7 @@ details.diet-ex[open] summary::after { transform: rotate(-180deg); }
           <span class="tog-track"></span>
         </label>
         <div class="addon-txt">
-          <strong>Senokot F (senósidos 8.6 mg)</strong>
+          <strong>Senokot F (senósidos 17.2 mg)</strong>
           <span>Para pacientes con estreñimiento</span>
         </div>
       </div>
@@ -331,7 +343,7 @@ details.diet-ex[open] summary::after { transform: rotate(-180deg); }
           <span class="tog-track"></span>
         </label>
         <div class="addon-txt">
-          <strong>Medicamentos de uso crónico</strong>
+          <strong>¿Qué hacer con los medicamentos que ya estoy tomando?</strong>
           <span>Instrucciones para el día del procedimiento</span>
         </div>
       </div>
@@ -346,6 +358,10 @@ details.diet-ex[open] summary::after { transform: rotate(-180deg); }
     </div>
   </div>
 
+  <div id="pdf-wrap" style="display:none">
+    <button class="pdf-btn" onclick="window.print()">📥 Descargar / Imprimir instrucciones en PDF</button>
+  </div>
+
 </div>
 
 <div class="ftr">
@@ -358,6 +374,11 @@ details.diet-ex[open] summary::after { transform: rotate(-180deg); }
 // ── Constants ────────────────────────────────────────────────────────────────
 
 const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+// Laxante full names (commercial + active substance)
+const NU_NAME = 'Nulytely (macrogol 3350 105g)';
+const PP_NAME = 'Picoprep (picosulfato de sodio 10mg)';
+const LX_NAME = 'Lactulax (lactulosa Jarabe de 10g/15ml)';
 
 // Procedure time thresholds (minutes from midnight)
 // Mode selection (evaluated in order):
@@ -470,11 +491,15 @@ function dietLiquidos() {
   </details>`;
 }
 
+function prepHeader() {
+  return `<p class="prep-section-hdr">Instrucciones de cómo tomar el laxante</p>`;
+}
+
 // ── HTML builders ─────────────────────────────────────────────────────────────
 
 function bloque(dia, sub, body) {
   return `<div class="day-block">
-    <div class="day-lbl"><span class="emo">📅</span><span class="dname">${dia}</span><span class="dsub">${sub}</span></div>
+    <div class="day-lbl"><span class="emo">🗓️</span><span class="dname">${dia}</span><span class="dsub">${sub}</span></div>
     ${body}
   </div>`;
 }
@@ -511,7 +536,7 @@ function citaSection(d0, horaFmt, locKey, proc) {
   return `
   <div class="appt">
     <h3>📋 Detalles del procedimiento</h3>
-    <div class="arow">📅 <strong>${d0}</strong></div>
+    <div class="arow">🗓️ <strong>${d0}</strong></div>
     <div class="arow">🕐 Cita a las <strong>${horaFmt}</strong> — llegar <strong>${L.arrival} minutos antes</strong></div>
     <div class="arow">📍 <strong>${L.name}</strong> &nbsp;·&nbsp; <span style="font-size:.83rem;opacity:.85">${L.address}</span></div>
   </div>
@@ -545,28 +570,23 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
   const allEvening  = proc < T_ALL_EVENING;
   const earlySplit  = !allEvening && proc <= T_EARLY_SPLIT;
   const sameDay     = proc > T_OVERNIGHT;
-  // overnight = the remaining case (1–2 pm)
 
-  const ayuno = proc - 3 * 60;  // always 3 h before proc
+  const ayuno = proc - 3 * 60;
 
-  const libBox = lib
-    ? bLib('Tome <strong>2 tabletas masticables antes de cada litro</strong> del preparado (2 tabletas al empezar cada litro, en ambas tomas).')
-    : '';
+  const libD1 = lib ? bLib('Masticar <strong>dos tabletas</strong> 10 minutos antes de iniciar la primera toma de Nulytely.') : '';
+  const libD2 = lib ? bLib('Masticar <strong>dos tabletas</strong> 10 minutos antes de iniciar la segunda toma de Nulytely.') : '';
 
   let h, d1ini, d1fin, d2ini, d2fin;
 
   // ────────────────────────────────────────────────
   // ALL-EVENING  (proc < 10 am)
-  // Both doses on D-1 evening; no morning dose
   // ────────────────────────────────────────────────
   if (allEvening) {
-    // Dose 1: 2 L  6:00 pm–8:00 pm
-    // Dose 2: 2 L  8:30 pm–10:30 pm
     const ae1ini = 18 * 60, ae1fin = 20 * 60;
     const ae2ini = 20 * 60 + 30, ae2fin = 22 * 60 + 30;
     const senBox = sen ? bSenokot(ae1ini) : '';
 
-    h = `<div class="prep-title">Preparación para Colonoscopia con Nulytely${lib?' + Liberan':''}${sen?' + Senokot F':''}
+    h = `<div class="prep-title">Preparación para Colonoscopia con ${NU_NAME}${lib?' + Liberan':''}${sen?' + Senokot F':''}
       <small>Preparación completa la tarde/noche previa · procedimiento muy temprano</small>
     </div>`;
 
@@ -575,11 +595,13 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
       ${diet ? dietBajaFibra() : ''}
       <p class="instr"><strong>A partir de las 6:00 pm:</strong> Solo líquidos claros: agua, té sin leche, café negro, jugos sin pulpa (sin rojo ni morado), caldo claro y gelatina de agua.</p>
       ${diet ? dietLiquidos() : ''}
+      ${prepHeader()}
       ${senBox}
-      ${libBox}
+      ${libD1}
       ${bPrep(`Primera toma — ${d1} ${fmt(ae1ini)}`,
         `Disuelva 2 sobres de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
          Beba los 2 litros de ${fmt(ae1ini)} a ${fmt(ae1fin)}.`)}
+      ${libD2}
       ${bPrep(`Segunda toma — ${d1} ${fmt(ae2ini)}`,
         `Disuelva los 2 sobres restantes de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
          Beba los 2 litros de ${fmt(ae2ini)} a ${fmt(ae2fin)}.`)}
@@ -592,20 +614,19 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
 
   // ────────────────────────────────────────────────
   // EARLY SPLIT  (10 am – 12 pm)
-  // Dose-2 starts at max(6 am, proc–5h); volume calculated from available time
   // ────────────────────────────────────────────────
   } else if (earlySplit) {
     d2ini = Math.max(MIN_D2_START, proc - 5 * 60);
     d2fin = ayuno;
-    const d2Liters = Math.min(2, Math.floor((d2fin - d2ini) / 60));  // 1 or 2 L
-    const d1Liters = 4 - d2Liters;                                    // 2 or 3 L
-    d1ini = 18 * 60;                                                   // 6 pm prev evening
+    const d2Liters = Math.min(2, Math.floor((d2fin - d2ini) / 60));
+    const d1Liters = 4 - d2Liters;
+    d1ini = 18 * 60;
     d1fin = d1ini + d1Liters * 60;
     const senBox = sen ? bSenokot(d1ini) : '';
 
     const splitLabel = `${d1Liters} L noche anterior + ${d2Liters} L matutino`;
 
-    h = `<div class="prep-title">Preparación para Colonoscopia con Nulytely${lib?' + Liberan':''}${sen?' + Senokot F':''}
+    h = `<div class="prep-title">Preparación para Colonoscopia con ${NU_NAME}${lib?' + Liberan':''}${sen?' + Senokot F':''}
       <small>Dosis dividida (${splitLabel}) · 1 día de preparación dietética</small>
     </div>`;
 
@@ -614,14 +635,17 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
       ${diet ? dietBajaFibra() : ''}
       <p class="instr"><strong>A partir de las 6:00 pm:</strong> Solo líquidos claros: agua, té sin leche, café negro, jugos sin pulpa (sin rojo ni morado), caldo claro y gelatina de agua.</p>
       ${diet ? dietLiquidos() : ''}
+      ${prepHeader()}
       ${senBox}
-      ${libBox}
+      ${libD1}
       ${bPrep(`Primera toma — ${d1} ${fmt(d1ini)}`,
         `Disuelva ${d1Liters} sobre${d1Liters>1?'s':''} de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
          Beba los ${d1Liters} litros gradualmente de ${fmt(d1ini)} a ${fmt(d1fin)}.`)}
     `);
 
     h += bloque(d0, '(día del procedimiento)', `
+      ${prepHeader()}
+      ${libD2}
       ${bPrep(`Segunda toma — ${d0} ${fmt(d2ini)}`,
         `Disuelva ${d2Liters} sobre${d2Liters>1?'s':''} de Nulytely en ${d2Liters} litro${d2Liters>1?'s':''} de Gatorade (no rojo) o agua.<br>
          Beba gradualmente de ${fmt(d2ini)} a ${fmt(d2fin)}.`)}
@@ -630,7 +654,6 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
 
   // ────────────────────────────────────────────────
   // SAME DAY  (> 2 pm)
-  // Both doses morning of procedure
   // ────────────────────────────────────────────────
   } else if (sameDay) {
     d2fin = ayuno;
@@ -639,7 +662,7 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
     d1ini = d1fin - 2 * 60;
     const senBox = sen ? bSenokot(d1ini) : '';
 
-    h = `<div class="prep-title">Preparación para Colonoscopia con Nulytely${lib?' + Liberan':''}${sen?' + Senokot F':''}
+    h = `<div class="prep-title">Preparación para Colonoscopia con ${NU_NAME}${lib?' + Liberan':''}${sen?' + Senokot F':''}
       <small>Ambas dosis el mismo día por la mañana</small>
     </div>`;
 
@@ -647,16 +670,19 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
       <p class="instr"><strong>Dieta baja en fibra:</strong> Puede consumir pan blanco, arroz, pasta, carnes magras y sopas sin verduras. Evite frutas, verduras, legumbres y granos enteros.</p>
       ${diet ? dietBajaFibra() : ''}
       <p class="instr"><strong>Hidratación:</strong> Tome suficiente agua durante el día.</p>
+      ${sen ? prepHeader() : ''}
       ${senBox}
     `);
 
     h += bloque(d0, '(día del procedimiento — ambas dosis por la mañana)', `
       <p class="instr">Continúe con <strong>líquidos claros</strong> durante la mañana hasta iniciar la primera toma.</p>
       ${diet ? dietLiquidos() : ''}
-      ${libBox}
+      ${prepHeader()}
+      ${libD1}
       ${bPrep(`Primera toma — ${d0} ${fmt(d1ini)}`,
         `Disuelva 2 sobres de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
          Beba los 2 litros de ${fmt(d1ini)} a ${fmt(d1fin)}.`)}
+      ${libD2}
       ${bPrep(`Segunda toma — ${d0} ${fmt(d2ini)}`,
         `Disuelva los 2 sobres restantes de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
          Beba los 2 litros de ${fmt(d2ini)} a ${fmt(d2fin)}.`)}
@@ -665,16 +691,15 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
 
   // ────────────────────────────────────────────────
   // OVERNIGHT  (1–2 pm)
-  // Dose-1 prev evening 7 pm + dose-2 morning
   // ────────────────────────────────────────────────
   } else {
     d2fin = ayuno;
     d2ini = d2fin - 2 * 60;
-    d1ini = 19 * 60;   // 7 pm
+    d1ini = 19 * 60;
     d1fin = d1ini + 2 * 60;
     const senBox = sen ? bSenokot(d1ini) : '';
 
-    h = `<div class="prep-title">Preparación para Colonoscopia con Nulytely${lib?' + Liberan':''}${sen?' + Senokot F':''}
+    h = `<div class="prep-title">Preparación para Colonoscopia con ${NU_NAME}${lib?' + Liberan':''}${sen?' + Senokot F':''}
       <small>1 día de preparación dietética · dosis nocturna + matutina</small>
     </div>`;
 
@@ -683,8 +708,9 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
       ${diet ? dietBajaFibra() : ''}
       <p class="instr"><strong>A partir de las 6:00 pm:</strong> Solo líquidos claros: agua, té sin leche, jugos sin pulpa (sin rojo ni morado), gelatina de agua, Ensure, batido de proteína o caldo de pollo.</p>
       ${diet ? dietLiquidos() : ''}
+      ${prepHeader()}
       ${senBox}
-      ${libBox}
+      ${libD1}
       ${bPrep(`Primera toma — ${d1} ${fmt(d1ini)}`,
         `Disuelva 2 sobres de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
          Beba los 2 litros de ${fmt(d1ini)} a ${fmt(d1fin)}.`)}
@@ -692,6 +718,8 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
 
     h += bloque(d0, '(día del procedimiento)', `
       <p class="instr">Continúe con <strong>líquidos claros</strong> durante la mañana hasta antes de la segunda toma.</p>
+      ${prepHeader()}
+      ${libD2}
       ${bPrep(`Segunda toma — ${d0} ${fmt(d2ini)}`,
         `Disuelva los 2 sobres restantes de Nulytely, cada uno en 1 litro de Gatorade (no rojo) o agua.<br>
          Beba los 2 litros de ${fmt(d2ini)} a ${fmt(d2fin)}.`)}
@@ -716,8 +744,8 @@ function genPicoprep(dIdx, proc, lib, sen, diet) {
   const d2agua = proc - 2 * 60;
   const ayuno  = d2agua;
 
-  const libD1 = lib ? bLib('Tome <strong>4 tabletas masticables de Liberan</strong> antes de esta toma.') : '';
-  const libD2 = lib ? bLib('Tome <strong>4 tabletas masticables de Liberan</strong> antes de esta toma.') : '';
+  const libD1 = lib ? bLib('Masticar <strong>cuatro tabletas</strong> 10 minutos antes de iniciar la primera toma de Picoprep.') : '';
+  const libD2 = lib ? bLib('Masticar <strong>cuatro tabletas</strong> 10 minutos antes de iniciar la segunda toma de Picoprep.') : '';
 
   const ppMeals = `
     <p class="instr"><strong>Desayuno:</strong> Dieta baja en fibra — evite frutas, verduras, legumbres, granos enteros y semillas.</p>
@@ -730,16 +758,17 @@ function genPicoprep(dIdx, proc, lib, sen, diet) {
 
   // ── ALL EVENING ──
   if (allEvening) {
-    const ae1sach = 18 * 60, ae1agua = ae1sach + 90;  // 6 pm sachet, water until 7:30 pm
-    const ae2sach = 20 * 60, ae2agua = ae2sach + 90;  // 8 pm sachet, water until 9:30 pm
+    const ae1sach = 18 * 60, ae1agua = ae1sach + 90;
+    const ae2sach = 20 * 60, ae2agua = ae2sach + 90;
     const senBox = sen ? bSenokot(ae1sach) : '';
 
-    h = `<div class="prep-title">Preparación para Colonoscopia con Picoprep${lib?' + Liberan':''}${sen?' + Senokot F':''}
+    h = `<div class="prep-title">Preparación para Colonoscopia con ${PP_NAME}${lib?' + Liberan':''}${sen?' + Senokot F':''}
       <small>Preparación completa la tarde/noche previa · procedimiento muy temprano</small>
     </div>`;
 
     h += bloque(d1, '(un día antes — todo el laxante esta noche)', `
       ${ppMeals}
+      ${prepHeader()}
       ${senBox}
       ${libD1}
       ${bPrep(`Primera toma — ${d1} ${fmt(ae1sach)}`,
@@ -762,7 +791,7 @@ function genPicoprep(dIdx, proc, lib, sen, diet) {
     const d1sach = d1agua - 90;
     const senBox = sen ? bSenokot(d1sach) : '';
 
-    h = `<div class="prep-title">Preparación para Colonoscopia con Picoprep${lib?' + Liberan':''}${sen?' + Senokot F':''}
+    h = `<div class="prep-title">Preparación para Colonoscopia con ${PP_NAME}${lib?' + Liberan':''}${sen?' + Senokot F':''}
       <small>Ambas dosis el mismo día por la mañana</small>
     </div>`;
 
@@ -772,6 +801,7 @@ function genPicoprep(dIdx, proc, lib, sen, diet) {
 
     h += bloque(d0, '(día del procedimiento — ambas dosis por la mañana)', `
       <p class="instr">Continúe con <strong>líquidos claros</strong> hasta iniciar la primera toma.</p>
+      ${prepHeader()}
       ${senBox}
       ${libD1}
       ${bPrep(`Primera toma — ${d0} ${fmt(d1sach)}`,
@@ -789,12 +819,13 @@ function genPicoprep(dIdx, proc, lib, sen, diet) {
     const d1sach = 19 * 60, d1agua = d1sach + 90;
     const senBox = sen ? bSenokot(d1sach) : '';
 
-    h = `<div class="prep-title">Preparación para Colonoscopia con Picoprep${lib?' + Liberan':''}${sen?' + Senokot F':''}
+    h = `<div class="prep-title">Preparación para Colonoscopia con ${PP_NAME}${lib?' + Liberan':''}${sen?' + Senokot F':''}
       <small>Dosis dividida · sachet nocturno + matutino</small>
     </div>`;
 
     h += bloque(d1, '(un día antes)', `
       ${ppMeals}
+      ${prepHeader()}
       ${senBox}
       ${libD1}
       ${bPrep(`Primera toma — ${d1} 7:00 pm`,
@@ -804,6 +835,7 @@ function genPicoprep(dIdx, proc, lib, sen, diet) {
 
     h += bloque(d0, '(día del procedimiento)', `
       ${d2sach > 7 * 60 ? '<p class="instr">Continúe con <strong>líquidos claros</strong> durante la mañana hasta antes de la segunda toma.</p>' : ''}
+      ${prepHeader()}
       ${libD2}
       ${bPrep(`Segunda toma — ${d0} ${fmt(d2sach)}`,
         `Disuelva el segundo sobre de Picoprep en un vaso de agua fría (150–200 ml) y tómelo completo.<br>
@@ -829,23 +861,23 @@ function genLactulax(dIdx, proc, lib, sen, diet) {
   const ayuno = proc - 2 * 60;
   const d2ini = proc - 4 * 60, d2fin = d2ini + 90;
 
-  const libD1 = lib ? bLib('Tome <strong>4 tabletas masticables de Liberan</strong> antes de iniciar esta toma.') : '';
-  const libD2 = lib ? bLib('Tome <strong>4 tabletas masticables de Liberan</strong> antes de iniciar esta toma.') : '';
+  const libD1 = lib ? bLib('Masticar <strong>cuatro tabletas</strong> 10 minutos antes de iniciar la primera toma de Lactulax.') : '';
+  const libD2 = lib ? bLib('Masticar <strong>cuatro tabletas</strong> 10 minutos antes de iniciar la segunda toma de Lactulax.') : '';
 
   let h;
 
   const laxInstr = (dia, tIni, tFin) =>
     bPrep(`Toma — ${dia} ${fmt(tIni)}`,
-      `Disuelva 125 ml de Lactulax en 750 ml de agua. Beba gradualmente,
+      `Disuelva 125 ml de Lactulax en 600 ml de agua. Beba gradualmente,
        <strong>un vaso cada 15 minutos</strong>, hasta terminar (aprox. ${fmt(tFin)}).`);
 
   // ── ALL EVENING ──
   if (allEvening) {
-    const ae1ini = 18 * 60, ae1fin = ae1ini + 90;  // 6:00 pm → 7:30 pm
-    const ae2ini = 20 * 60, ae2fin = ae2ini + 90;  // 8:00 pm → 9:30 pm
+    const ae1ini = 18 * 60, ae1fin = ae1ini + 90;
+    const ae2ini = 20 * 60, ae2fin = ae2ini + 90;
     const senBox = sen ? bSenokot(ae1ini) : '';
 
-    h = `<div class="prep-title">Preparación para Colonoscopia con Lactulax${lib?' + Liberan':''}${sen?' + Senokot F':''}
+    h = `<div class="prep-title">Preparación para Colonoscopia con ${LX_NAME}${lib?' + Liberan':''}${sen?' + Senokot F':''}
       <small>Preparación completa la tarde/noche previa · procedimiento muy temprano</small>
     </div>`;
 
@@ -855,6 +887,7 @@ function genLactulax(dIdx, proc, lib, sen, diet) {
       <p class="instr"><strong>Hidratación:</strong> Tome suficiente agua durante el día.</p>
       <p class="instr"><strong>A partir de las 5:00 pm:</strong> Solo líquidos claros.</p>
       ${diet ? dietLiquidos() : ''}
+      ${prepHeader()}
       ${senBox}
       ${libD1}
       ${laxInstr(d1, ae1ini, ae1fin)}
@@ -873,7 +906,7 @@ function genLactulax(dIdx, proc, lib, sen, diet) {
     const d1fin = d1ini + 90;
     const senBox = sen ? bSenokot(d1ini) : '';
 
-    h = `<div class="prep-title">Preparación para Colonoscopia con Lactulax${lib?' + Liberan':''}${sen?' + Senokot F':''}
+    h = `<div class="prep-title">Preparación para Colonoscopia con ${LX_NAME}${lib?' + Liberan':''}${sen?' + Senokot F':''}
       <small>Ambas dosis el mismo día por la mañana</small>
     </div>`;
 
@@ -881,12 +914,14 @@ function genLactulax(dIdx, proc, lib, sen, diet) {
       <p class="instr"><strong>Dieta baja en fibra:</strong> Evite frutas, verduras, leguminosas, granos enteros y semillas.</p>
       ${diet ? dietBajaFibra() : ''}
       <p class="instr"><strong>Hidratación:</strong> Tome suficiente agua durante el día.</p>
+      ${sen ? prepHeader() : ''}
       ${senBox}
     `);
 
     h += bloque(d0, '(día del procedimiento — ambas dosis por la mañana)', `
       <p class="instr">Continúe con <strong>líquidos claros</strong> durante la mañana hasta iniciar la primera toma.</p>
       ${diet ? dietLiquidos() : ''}
+      ${prepHeader()}
       ${libD1}
       ${laxInstr(d0, d1ini, d1fin)}
       ${libD2}
@@ -899,7 +934,7 @@ function genLactulax(dIdx, proc, lib, sen, diet) {
     const d1ini = 18 * 60, d1fin = d1ini + 90;
     const senBox = sen ? bSenokot(d1ini) : '';
 
-    h = `<div class="prep-title">Preparación para Colonoscopia con Lactulax${lib?' + Liberan':''}${sen?' + Senokot F':''}
+    h = `<div class="prep-title">Preparación para Colonoscopia con ${LX_NAME}${lib?' + Liberan':''}${sen?' + Senokot F':''}
       <small>Dosis dividida · toma nocturna + matutina</small>
     </div>`;
 
@@ -909,6 +944,7 @@ function genLactulax(dIdx, proc, lib, sen, diet) {
       <p class="instr"><strong>Hidratación:</strong> Tome suficiente agua durante el día.</p>
       <p class="instr"><strong>A partir de las 5:00 pm:</strong> Solo líquidos claros.</p>
       ${diet ? dietLiquidos() : ''}
+      ${prepHeader()}
       ${senBox}
       ${libD1}
       ${laxInstr(d1, d1ini, d1fin)}
@@ -916,6 +952,7 @@ function genLactulax(dIdx, proc, lib, sen, diet) {
 
     h += bloque(d0, '(día del procedimiento)', `
       ${d2ini > 7 * 60 ? '<p class="instr">Continúe con <strong>líquidos claros</strong> durante la mañana hasta antes de la segunda toma.</p>' : ''}
+      ${prepHeader()}
       ${libD2}
       ${laxInstr(d0, d2ini, d2fin)}
       ${bStop(fmt(ayuno), 'No consuma alimentos ni bebidas hasta después del procedimiento.')}
@@ -956,7 +993,7 @@ function medicamentosHTML() {
   const det = (title, body) =>
     `<details class="info-det"><summary>${title}</summary><div>${body}</div></details>`;
   return `<div class="info-card med-card">
-    <span class="info-title">💊 Medicamentos de uso crónico</span>
+    <span class="info-title">💊 ¿Qué hacer con los medicamentos que ya estoy tomando?</span>
     <p style="font-size:.76rem;color:var(--muted);margin-bottom:14px;margin-top:-8px">Instrucciones generales para el día del procedimiento. Ante cualquier duda, consulte con su médico.</p>
     ${det('Antihipertensivos (pastillas para la presión)',
       'Tome su dosis habitual en la mañana con un sorbo pequeño de agua. Incluye: lisinopril, enalapril, losartán, valsartán, amlodipino, metoprolol, bisoprolol, verapamilo y similares.')}
@@ -1005,6 +1042,7 @@ function gen() {
 
   if (!sx || sd === '' || !sh || !sl) {
     out.innerHTML = `<div class="empty"><span class="ico">🩺</span>Seleccione todos los campos para generar las instrucciones.</div>`;
+    document.getElementById('pdf-wrap').style.display = 'none';
     return;
   }
 
@@ -1021,6 +1059,8 @@ function gen() {
     + notasGen()
     + (efect ? sideEffectsHTML()    : '')
     + (meds  ? medicamentosHTML()   : '');
+
+  document.getElementById('pdf-wrap').style.display = 'block';
 }
 </script>
 </body>
