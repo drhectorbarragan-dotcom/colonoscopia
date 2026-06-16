@@ -509,7 +509,8 @@ function dietBajaFibra() {
         <li>Pollo o pechuga al vapor/asado, pescado blanco, atún en agua, huevo en cualquier preparación</li>
         <li>Caldo de pollo o res sin verduras, sopas de pasta sin verduras</li>
         <li>Queso fresco o manchego en poca cantidad</li>
-        <li>Gelatina de agua, paleta de agua, Ensure o batido de proteína</li>
+        <li>Gelatina de agua, paleta de agua</li>
+        <li>Ensure o batido de proteína (líquidos completos — permitidos en dieta baja en fibra, <strong>no</strong> durante la etapa de líquidos claros)</li>
       </ul>
       <p style="margin-top:8px"><strong>Debe evitar:</strong></p>
       <ul>
@@ -538,13 +539,13 @@ function dietLiquidos() {
         <li>Caldo de pollo o res bien colado, sin grasa ni verduras</li>
         <li>Gelatina de agua transparente (sin colorantes rojos o morados)</li>
         <li>Gatorade o suero oral (no rojo ni morado)</li>
-        <li>Ensure o batido de proteína</li>
       </ul>
-      <p style="margin-top:8px"><strong>No permitidos:</strong></p>
+      <p style="margin-top:8px"><strong>No permitidos (aunque parezcan líquidos):</strong></p>
       <ul>
         <li>Leche, yogur, crema, batidos con leche</li>
         <li>Jugos con pulpa o con colorante rojo/morado</li>
         <li>Sopas con verduras o fideos</li>
+        <li><strong>Ensure, batidos de proteína</strong> — son líquidos completos (poliméricos), no líquidos claros</li>
         <li>Bebidas con alcohol</li>
       </ul>
     </div>
@@ -766,7 +767,7 @@ function genNulytely(dIdx, proc, lib, sen, diet) {
     h += bloque(d1, '(un día antes)', `
       <p class="instr"><strong>Dieta baja en fibra:</strong> Puede consumir pan blanco, arroz, pasta, carnes magras y sopas sin verduras.</p>
       ${diet ? dietBajaFibra() : ''}
-      <p class="instr"><strong>A partir de las 6:00 pm:</strong> Solo líquidos claros: agua, té sin leche, jugos sin pulpa (sin rojo ni morado), gelatina de agua, Ensure, batido de proteína o caldo de pollo.</p>
+      <p class="instr"><strong>A partir de las 6:00 pm:</strong> Solo líquidos claros: agua, té sin leche, jugos sin pulpa (sin rojo ni morado), gelatina de agua o caldo de pollo. (Ensure y batidos de proteína <strong>no</strong> son líquidos claros — evítelos en esta etapa.)</p>
       ${diet ? dietLiquidos() : ''}
       ${prepHeader()}
       ${senBox}
@@ -1354,7 +1355,7 @@ function buildPrintColono(sx, proc, lib, sen, diet, meds, d0, d1, locKey) {
       <strong>Evite:</strong> Frutas y verduras con cáscara o semillas, legumbres, granos enteros, nueces, lechuga, brócoli, coliflor.
     </div>
     <div style="font-size:.75rem;line-height:1.5;margin-bottom:6px;">
-      <strong>Líquidos claros:</strong> Agua, té sin leche, café negro, caldos colados, jugos sin pulpa (no rojos), gelatina de agua.
+      <strong>Líquidos claros:</strong> Agua, té sin leche, café negro, caldos colados y sin grasa, jugos sin pulpa (no rojos ni morados), gelatina de agua. <em>Nota: Ensure y batidos de proteína son líquidos completos, no líquidos claros — no los tome en esta etapa.</em>
     </div>` : '';
 
   const pg2Se = `
